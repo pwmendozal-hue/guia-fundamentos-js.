@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Interactiva: Fundamentos de JavaScript</title>
+  <!-- Bootstrap 5 CSS vía CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons vía CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-light">
+
+  <!-- Barra de navegación superior -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="#">
+        <span class="badge bg-primary">JS</span>
+        <span>Fundamentos de JavaScript</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacion">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuNavegacion">
+        <ul class="navbar-nav ms-auto small">
+          <li class="nav-item"><a class="nav-link" href="#integracion">Integración</a></li>
+          <li class="nav-item"><a class="nav-link" href="#variables">1. Variables</a></li>
+          <li class="nav-item"><a class="nav-link" href="#aritmeticos">2. Aritméticos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#logicos">3. Lógicos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#condicionales">4. If / Else</a></li>
+          <li class="nav-item"><a class="nav-link" href="#switch">5. Switch</a></li>
+          <li class="nav-item"><a class="nav-link" href="#arrays">6. Arrays</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Encabezado principal -->
+  <header class="hero-header text-white py-5 mb-4">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <span class="badge bg-info text-dark mb-2">Documentación Técnica &amp; Laboratorio Interactivo</span>
+          <h1 class="display-6 fw-bold mb-2">Guía Práctica de Fundamentos en JavaScript</h1>
+          <p class="lead text-light opacity-75 mb-3">
+            Manual paso a paso con ejemplos aplicados, bloques de código estructurados y ejecución en tiempo real en pantalla y consola del navegador.
+          </p>
+          <div class="d-flex flex-wrap gap-2 small">
+            <span class="badge bg-secondary"><i class="bi bi-bootstrap me-1"></i>Bootstrap 5 CDN</span>
+            <span class="badge bg-secondary"><i class="bi bi-filetype-js me-1"></i>Vanilla JS (ES6+)</span>
+            <span class="badge bg-secondary"><i class="bi bi-terminal me-1"></i>Consola Activa (F12)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="container pb-5">
+
+    <!-- SECCIÓN PREVIA: INTEGRACIÓN -->
+    <section id="integracion" class="card border-0 shadow-sm mb-4">
+      <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+        <h2 class="h5 mb-0 fw-bold text-primary">
+          <i class="bi bi-code-slash me-2"></i>Sección Previa: Cómo agregar JavaScript a un documento HTML
+        </h2>
+        <span class="badge bg-primary-subtle text-primary">Arquitectura Base</span>
+      </div>
+      <div class="card-body">
+        <p class="text-secondary">
+          Existen tres formas principales de vincular lógica JavaScript dentro de una página web. Elegir la correcta evita errores de carga y mantiene el proyecto ordenado:
+        </p>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <div class="p-3 border rounded h-100 bg-white">
+              <h3 class="h6 fw-bold text-dark">1. En el <code>&lt;head&gt;</code> (con <code>defer</code>)</h3>
+              <p class="small text-muted mb-0">
+                <strong>Cuándo conviene:</strong> Cuando necesitas descargar el script desde el inicio, pero esperar a que el HTML termine de construirse antes de ejecutarlo. Sin <code>defer</code>, bloquea la renderización visual.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-3 border rounded h-100 bg-white">
+              <h3 class="h6 fw-bold text-dark">2. Interno al final del <code>&lt;body&gt;</code></h3>
+              <p class="small text-muted mb-0">
+                <strong>Cuándo conviene:</strong> Para prototipos rápidos o scripts muy cortos que solo aplican a una página puntual, garantizando que todos los elementos HTML ya existen en el DOM.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-3 border rounded h-100 bg-white border-primary">
+              <h3 class="h6 fw-bold text-primary">3. Archivo externo (<code>src="app.js"</code>)</h3>
+              <p class="small text-muted mb-0">
+                <strong>Cuándo conviene:</strong> Es el estándar profesional (usado en esta guía). Separa la estructura (HTML) de la lógica (JS), facilita el mantenimiento y permite reutilizar el código.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <label class="form-label small fw-semibold text-uppercase text-muted">Ejemplo de Código HTML</label>
+<pre class="code-box"><code>&lt;!-- Opción A: Script interno antes de cerrar &lt;/body&gt; --&gt;
+&lt;script&gt;
+  console.log("Script interno ejecutado correctamente.");
+&lt;/script&gt;
+
+&lt;!-- Opción B: Archivo externo (Recomendado) --&gt;
+&lt;script src="app.js"&gt;&lt;/script&gt;</code></pre>
+          </div>
+          <div class="col-lg-6">
+            <label class="form-label small fw-semibold text-uppercase text-muted">Muestra de Resultado</label>
+            <div class="output-box d-flex flex-column justify-content-between">
+              <div id="out-integracion" class="font-monospace small">
+                Estado: Archivo externo <strong>app.js</strong> enlazado y listo.
+              </div>
+              <div class="mt-3">
+                <button class="btn btn-sm btn-outline-primary" onclick="probarIntegracion()">
+                  <i class="bi bi-play-fill"></i> Verificar carga en pantalla y consola
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. DECLARACIÓN DE VARIABLES -->
+    <section id="variables" class="card border-0 shadow-sm mb-4">
+      <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+        <h2 class="h5 mb-0 fw-bold text-dark">
+          <span class="badge bg-dark me-2">1</span>Declaración de Variables y Tipos de Datos
+        </h2>
+        <span class="badge bg-secondary-subtle text-dark">var · let · const</span>
+      </div>
+      <div class="card-body">
+        <p class="text-secondary">
+          Las variables almacenan información en memoria. En JavaScript moderno se prioriza <code>const</code> y <code>let</code> sobre <code>var</code>:
+        </p>
+        <ul class="small text-secondary mb-3">
+          <li><strong><code>const</code>:</strong> Crea una referencia constante que no puede reasignarse (ideal para configuraciones fijas o identificadores).</li>
+          <li><strong><code>let</code>:</strong> Permite reasignar su valor y respeta el alcance de bloque <code>{ }</code> (ideal para contadores o estados cambiantes).</li>
+          <li><strong><code>var</code>:</strong> Declaración antigua con alcance de función; se evita actualmente para prevenir sobreescrituras accidentales.</li>
+          <li><strong>Reglas de nombrado:</strong> Usar <em>camelCase</em> (ej. <code>velocidadPlan</code>), iniciar con letra, <code>$</code> o <code>_</code>, sin espacios ni palabras reservadas.</li>
+        </ul>
+
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <label class="form-label small fw-semibold text-uppercase text-muted">Ejemplo Práctico (Código JS)</label>
+<pre class="code-box"><code>const empresa = "ConectaNet";      // String (Texto)
+let megasContratados = 200;        // Number (Número)
+let servicioActivo = true;         // Boolean (Booleano)
+let tecnicoAsignado = null;        // Null (Sin asignar aún)
+let fechaCorte;                    // Undefined (Sin valor)
+
+// Reasignación válida con let:
+megasContratados = 400;</code></pre>
+          </div>
+          <div class="col-lg-6">
+            <label class="form-label small fw-semibold text-uppercase text-muted">Resultado Obtenido</label>
+            <div class="output-box d-flex flex-column justify-content-between">
+              <div id="out-variables" class="font-monospace small">
+                Presiona el botón para inspeccionar los valores y sus tipos (<code>typeof</code>).
+              </div>
+              <div class="mt-3">
+                <button class="btn btn-sm btn-primary" onclick="ejecutarVariables()">
+                  <i class="bi bi-play-fill"></i> Ejecutar ejemplo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. OPERADORES ARITMÉTICOS -->
+    <section id="aritmeticos" class="card border-0 shadow-sm mb-4">
+      <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+        <h2 class="h5 mb-0 fw-bold text-dark">
+          <span class="badge bg-dark me-2">2</span>Operadores Aritméticos
+        </h2>
+        <span class="badge bg-secondary-subtle text-dark">+ · - · * · / · % · ** · ++ · --</span>
+      </div>
+      <div class="card-body">
+        <p class="text-secondary">
+          Permiten realizar cálculos matemáticos sobre valores numéricos: suma (<code>+</code>), resta (<code>-</code>), multiplicación (<code>*</code>), división (<code>/</code>), módulo o residuo (<code>%</code>), potencia (<code>**</code>), incremento (<code>++</code>) y decremento (<code>--</code>).
+        </p>
+
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <label class="form-label small fw-semibold text-uppercase text-muted">Ejemplo Práctico (Cálculo de Facturación)</label>
+<pre class="code-box"><code>let costoPlan = 30;
+let costoInstalacion = 15;
+let meses = 3;
+
+let subtotal = (costoPlan * meses) + costoInstalacion; // 105
+let descuento = subtotal - 10;                         // 95
+let cuotaMensual = descuento / meses;                  // 31.67
+let residuoCuadrillas = 17 % 5;                        // 2 sobrantes
+let capacidadBase = 2 ** 3;                            // 8 puertos
+
+let ordenesCompletadas = 10;
+ordenesCompletadas++;                                  // 11
+ordenesCompletadas--;                                  // 10</code></pre>
+          </div>
+          <div class="col-lg-6">
+            <label class="form-label small fw-semibold text-uppercase text-muted">Resultado Obtenido</label>
+            <div class="output-box d-flex flex-column justify-content-between">
+              <div id="out-aritmeticos" class="font-monospace small">
+                Presiona el botón para calcular las operaciones en vivo.
+              </div>
+              <div class="mt-3">
+                <button class="btn btn-sm btn-primary" onclick="ejecutarAritmeticos()">
+                  <i class="bi bi-calculator"></i> Calcular resultados
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OPERADORES LÓGICOS -->
+    <section id="logicos" class="card border-0 shadow-sm mb-4">
+      <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+        <h2 class="h5 mb-0 fw-bold text-dark">
+          <span class="badge bg-dark me-2">3</span>Operadores Lógicos y de Comparación
+        </h2>
+        <span class="badge bg-secondary-subtle text-dark">&amp;&amp; (AND) · || (OR) · ! (NOT)</span>
+      </div>
+      <div class="card-body">
+        <p class="text-secondary">
+          Evalúan expresiones booleanas (<code>true</code> o <code>false</code>) combinando comparaciones (<code>===</code>, <code>&gt;=</code>, <code>&lt;</code>):
+          <strong><code>&amp;&amp;</code></strong> exige que ambas condiciones se cumplan;
+          <strong><code>||</code></strong> requiere que al menos una sea verdadera;
+          <strong><code>!</code></strong> invierte el resultado lógico.
+        </p>
+
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <label class="form-label small fw-semibold text-uppercase text-muted">Ejemplo Práctico (Validación de Conexión)</label>
+<pre class="code-box"><code>let nivelSenal = -18;      // Rango óptimo: entre -12 y -24 dBm
+let pagoAlDia = true;
+let zonaConFalla = false;
+
+// AND (&&): Señal válida Y pago al día
+let navegacionOptima = (nivelSenal &gt;= -24 &amp;&amp; nivelSenal &lt;= -12) &amp;&amp; pagoAlDia;
+
+// OR (||): Requiere soporte si hay falla O señal muy débil
+let requiereSoporte = zonaConFalla || (nivelSenal &lt; -25);
+
+// NOT (!): Niega el estado de falla
+let redOperativa = !zonaConFalla;</code></pre>
+          </div>
+          <div class="col-lg-6">
+            <label class="form-label small fw-semibold text-uppercase text-muted">Resultado Obtenido</label>
+            <div class="output-box d-flex flex-column justify-content-between">
+              <div id="out-logicos" class="font-monospace small">
+                Presiona el botón para evaluar las reglas lógicas.
+              </div>
+              <div class="mt-3">
+                <button class="btn btn-sm btn-primary" onclick="ejecutarLogicos()">
+                  <i class="bi bi-check2-circle"></i> Evaluar condiciones
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CONDICIONES SIMPLES (IF / ELSE IF / ELSE) -->
+    <section id="condicionales" class="card border-0 shadow-sm mb-4">
+      <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+        <h2 class="h5 mb-0 fw-bold text-dark">
+          <span class="badge bg-dark me-2">4</span>Condiciones Simples (if, else if, else)
+        </h2>
+        <span class="badge bg-secondary-subtle text-dark">Control de Flujo</span>
+      </div>
+      <div class="card-body">
+        <p class="text-secondary">
+          Permiten tomar decisiones según el valor de una condición. El programa evalúa de arriba hacia abajo y ejecuta el primer bloque cuya condición resulte verdadera.
+        </p>
+
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <label class="form-label small fw-semibold text-uppercase text-muted">Ejemplo Práctico (Diagnóstico de Potencia Óptica)</label>
+<pre class="code-box"><code>function diagnosticarSenal(dbm) {
+  if (dbm &gt;= -22 &amp;&amp; dbm &lt;= -12) {
+    return "Señal Óptima: Instalación aprobada.";
+  } else if (dbm &lt; -22 &amp;&amp; dbm &gt;= -27) {
+    return "Advertencia: Señal débil, revisar conector.";
+  } else {
+    return "Alerta Crítica: Fuera de rango, no certificar.";
+  }
+}</code></pre>
+          </div>
+          <div class="col-lg-6">
+            <label class="form-label small fw-semibold text-uppercase text-muted">Prueba Interactiva y Resultado</label>
+            <div class="output-box d-flex flex-column justify-content-between">
+              <div>
+                <div class="input-group input-group-sm mb-2">
+                  <span class="input-group-text">Potencia (dBm):</span>
+                  <input type="number" id="inputDbm" class="form-control" value="-19" />
+                  <button class="btn btn-primary" onclick="ejecutarCondicional()">Evaluar</button>
+                </div>
+                <div id="out-condicionales" class="font-monospace small">
+                  Ingresa un valor (ej. -19, -25 o -30) y presiona Evaluar.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ESTRUCTURA SWITCH Y CASE -->
+    <section id="switch" class="card border-0 shadow-sm mb-4">
+      <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+        <h2 class="h5 mb-0 fw-bold text-dark">
+          <span class="badge bg-dark me-2">5</span>Estructura switch y case
+        </h2>
+        <span class="badge bg-secondary-subtle text-dark">switch · case · break · default</span>
+      </div>
+      <div class="card-body">
+        <p class="text-secondary">
+          Evalúa una expresión contra múltiples casos exactos. La instrucción <code>break</code> detiene la ejecución al encontrar coincidencia, y <code>default</code> actúa como respaldo si ningún caso coincide.
+        </p>
+
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <label class="form-label small fw-semibold text-uppercase text-muted">Ejemplo Práctico (Prioridad de Ticket)</label>
+<pre class="code-box"><code>function obtenerPrioridad(tipoCliente) {
+  switch (tipoCliente) {
+    case "CORPORATIVO":
+      return "SLA 4 horas - Atención inmediata.";
+    case "PYME":
+      return "SLA 12 horas - Atención prioritaria.";
+    case "RESIDENCIAL":
+      return "SLA 24 horas - Atención estándar.";
+    default:
+      return "Tipo de cliente no reconocido.";
+  }
+}</code></pre>
+          </div>
+          <div class="col-lg-6">
+            <label class="form-label small fw-semibold text-uppercase text-muted">Prueba Interactiva y Resultado</label>
+            <div class="output-box d-flex flex-column justify-content-between">
+              <div>
+                <div class="input-group input-group-sm mb-2">
+                  <select id="selectCliente" class="form-select">
+                    <option value="CORPORATIVO">CORPORATIVO</option>
+                    <option value="PYME">PYME</option>
+                    <option value="RESIDENCIAL">RESIDENCIAL</option>
+                    <option value="OTRO">OTRO (Prueba default)</option>
+                  </select>
+                  <button class="btn btn-primary" onclick="ejecutarSwitch()">Consultar SLA</button>
+                </div>
+                <div id="out-switch" class="font-monospace small">
+                  Selecciona una categoría para ejecutar el bloque <code>switch</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MANEJO DE ARRAYS (ARREGLOS) -->
+    <section id="arrays" class="card border-0 shadow-sm mb-4">
+      <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+        <h2 class="h5 mb-0 fw-bold text-dark">
+          <span class="badge bg-dark me-2">6</span>Manejo de Arrays (Arreglos)
+        </h2>
+        <span class="badge bg-secondary-subtle text-dark">[ ] · .length · .push() · .pop() · for</span>
+      </div>
+      <div class="card-body">
+        <p class="text-secondary">
+          Un <strong>Array</strong> almacena una lista ordenada de elementos bajo un mismo nombre, comenzando desde el índice <code>0</code>. Permite consultar su tamaño con <code>.length</code>, agregar al final con <code>.push()</code>, quitar el último con <code>.pop()</code> y recorrerlos con ciclos.
+        </p>
+
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <label class="form-label small fw-semibold text-uppercase text-muted">Ejemplo Práctico (Lista de Cuadrillas)</label>
+<pre class="code-box"><code>let cuadrillas = ["Cuadrilla Norte", "Cuadrilla Centro", "Cuadrilla Sur"];
+
+console.log(cuadrillas[0]);      // "Cuadrilla Norte" (Primer índice)
+console.log(cuadrillas.length);  // 3 elementos
+
+cuadrillas.push("Cuadrilla Este"); // Agrega al final
+cuadrillas.pop();                  // Elimina el último
+
+// Recorrido del arreglo
+for (let i = 0; i &lt; cuadrillas.length; i++) {
+  console.log((i + 1) + ". " + cuadrillas[i]);
+}</code></pre>
+          </div>
+          <div class="col-lg-6">
+            <label class="form-label small fw-semibold text-uppercase text-muted">Gestión en Vivo del Arreglo</label>
+            <div class="output-box d-flex flex-column justify-content-between">
+              <div id="out-arrays" class="font-monospace small mb-3"></div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-sm btn-success" onclick="agregarCuadrilla()">
+                  <i class="bi bi-plus-circle"></i> .push() Agregar
+                </button>
+                <button class="btn btn-sm btn-danger" onclick="eliminarCuadrilla()">
+                  <i class="bi bi-dash-circle"></i> .pop() Eliminar último
+                </button>
+                <button class="btn btn-sm btn-outline-secondary" onclick="reiniciarCuadrillas()">
+                  Reiniciar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="bg-dark text-light py-4 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center small">
+      <div>
+        <strong>Guía Interactiva de Fundamentos de JavaScript</strong> · Desarrollado con HTML5, Bootstrap 5 y JS.
+      </div>
+      <div class="text-secondary mt-2 mt-md-0">
+        Abre la consola del navegador (<code>F12</code> → Consola) para ver la traza completa.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle vía CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Lógica JavaScript externa -->
+  <script src="app.js"></script>
+</body>
+</html>

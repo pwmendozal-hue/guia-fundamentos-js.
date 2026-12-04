@@ -1,0 +1,41 @@
+/* Estilos complementarios sobre Bootstrap 5 */
+html {
+  scroll-behavior: smooth;
+}
+
+.hero-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-bottom: 3px solid #0d6efd;
+}
+
+/* Bloques de código */
+.code-box {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 0;
+  overflow-x: auto;
+  border: 1px solid #334155;
+}
+
+/* Paneles de salida de resultados */
+.output-box {
+  background-color: #f8fafc;
+  border: 1px dashed #94a3b8;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  min-height: 155px;
+  color: #0f172a;
+}
+
+.card {
+  border-radius: 0.65rem;
+  transition: transform 0.15s ease;
+}
+
+section {
+  scroll-margin-top: 75px;
+}
